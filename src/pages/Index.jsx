@@ -1,5 +1,7 @@
+import Hero from "../features/dashboard/Hero";
+
 function DashboardPage() {
-  return <h1>Hello</h1>;
+  return <Hero />;
 }
 
 export default DashboardPage;
