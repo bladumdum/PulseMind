@@ -1,7 +1,7 @@
 export default function Card({ children, className = "", ...props }) {
   return (
     <div
-      className={`bg-white rounded-2xl border border-slate-100 shadow-sm shadow-slate-100/50 overflow-hidden transition-all duration-300 hover:shadow-md hover:shadow-slate-200/40 flex flex-col ${className}`}
+      className={`bg-[#1E293B] rounded-2xl border border-slate-100 shadow-sm shadow-slate-100/50 overflow-hidden transition-all duration-300 hover:shadow-md hover:shadow-slate-200/40 flex flex-col ${className}`}
       {...props}>
       {children}
     </div>
@@ -27,7 +27,7 @@ Card.Body = function CardBody({ children, className = "" }) {
 Card.Footer = function CardFooter({ children, className = "" }) {
   return (
     <div
-      className={`px-6 py-4 bg-slate-50/50 border-t border-slate-50 flex items-center justify-end gap-3 ${className}`}>
+      className={`px-6 py-4 border-t border-slate-50 flex items-center justify-end gap-3 ${className}`}>
       {children}
     </div>
   );

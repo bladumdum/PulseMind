@@ -1,27 +1,28 @@
-export default function ChatMessage({ message }) {
-  // Destructuring data pesan dari props
-  const { sender, text, time } = message;
+// Menambahkan default object {} agar tidak crash jika message bernilai undefined
+export default function ChatMessage({ message = {} }) {
+  // Gunakan fallback value jika property di dalam message kosong
+  const sender = message.sender || "ai";
+  const text = message.text || "";
+  const time = message.time || "";
 
-  // Cek apakah pengirimnya adalah pengguna atau AI
   const isUser = sender === "user";
+
+  // Jika teks kosong, tidak perlu merender apa pun
+  if (!text) return null;
 
   return (
     <div className={`flex w-full ${isUser ? "justify-end" : "justify-start"}`}>
       <div
         className={`flex flex-col max-w-[75%] ${isUser ? "items-end" : "items-start"}`}>
-        {/* Kontainer Utama Gelembung Chat */}
         <div
-          className={`px-4 py-3 rounded-2xl text-sm leading-relaxed shadow-sm transition-all duration-200 ${
+          className={`px-4 py-3 rounded-2xl text-sm leading-relaxed shadow-sm ${
             isUser
-              ? "bg-[#0B1468] text-white rounded-tr-none shadow-blue-900/5"
-              : "bg-white border border-slate-100 text-slate-700 rounded-tl-none shadow-slate-100/50"
+              ? "bg-[#0B1468] text-white rounded-tr-none"
+              : "bg-white border border-slate-100 text-slate-700 rounded-tl-none"
           }`}>
-          {/* Teks Pesan */}
           <p className="whitespace-pre-line">{text}</p>
         </div>
-
-        {/* Waktu Kirim di Bawah Gelembung */}
-        <span className="text-[10px] text-slate-400 mt-1 font-medium px-1 tracking-wide">
+        <span className="text-[10px] text-slate-400 mt-1 font-medium px-1">
           {time}
         </span>
       </div>

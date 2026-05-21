@@ -1,46 +1,101 @@
 @import "tailwindcss";
 
+/* =========================================================
+   PULSEMIND PREMIUM DESIGN SYSTEM
+   Modern Dark Wellness + AI Dashboard Theme
+========================================================= */
+
 @theme {
-  /* Background old theme */
-  /* brand */
-  --color-brand-primary: #10b981;
-  --color-brand-secondary: #a1e3db;
-  --color-brand-tertiary: #e7f8f6;
+  /* ======================================================
+     BRAND COLORS
+  ====================================================== */
 
-  /* hue family */
-  --color-hue-primary: #10b981;
-  --color-hue-secondary: #a1e3db;
-  --color-hue-tertiary: #e7f8f6;
+  --color-brand-primary: #4f46e5;
+  --color-brand-secondary: #7c3aed;
+  --color-brand-accent: #06b6d4;
 
-  /* neutral */
-  --color-neutral-primary: #f9fafa;
-  --color-neutral-secondary: #eef1f0;
-  --color-neutral-tertiary: #dee3e1;
-  --color-neutral-disabled: #bcc6c3;
+  --color-brand-navy: #0f172a;
+  --color-brand-dark: #020617;
 
-  /* neutral inverse */
-  --color-neutral-inverse-primary: #121715;
-  --color-neutral-inverse-secondary: #232d2a;
-  --color-neutral-inverse-tertiary: #35443f;
+  /* ======================================================
+     HEALTH & WELLNESS COLORS
+  ====================================================== */
 
-  /* new theme */
-  /* 1. Mengimport library utama Tailwind CSS v4 */
+  --color-health-emerald: #10b981;
+  --color-health-lime: #84cc16;
+  --color-health-cyan: #22d3ee;
 
-  /* 2. Mengatur Konfigurasi Tema Global (CSS-First Configuration) */
-  /* Mendaftarkan warna identitas Brand PulseMind */
-  --color-brand-navy: #0b1468;
-  --color-brand-dark: #070d4a;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
 
-  /* Warna pendukung bertema Health & Wellness */
-  --color-health-emerald: #059669;
-  --color-wellness-blue: #3b82f6;
-  --color-bg-light: #f8fafc;
+  /* ======================================================
+     BACKGROUND SYSTEM
+  ====================================================== */
+
+  --color-bg-primary: #0f172a;
+  --color-bg-secondary: #111827;
+  --color-bg-tertiary: #1e293b;
+  --color-bg-card: rgba(30, 41, 59, 0.72);
+
+  /* ======================================================
+     TEXT COLORS
+  ====================================================== */
+
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #cbd5e1;
+  --color-text-muted: #94a3b8;
+
+  /* ======================================================
+     BORDER & SURFACE
+  ====================================================== */
+
+  --color-border-primary: rgba(148, 163, 184, 0.15);
+  --color-border-secondary: rgba(255, 255, 255, 0.08);
+
+  /* ======================================================
+     SHADOW SYSTEM
+  ====================================================== */
+
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.25);
+
+  --shadow-glow: 0 0 30px rgba(79, 70, 229, 0.25);
+
+  /* ======================================================
+     RADIUS SYSTEM
+  ====================================================== */
+
+  --radius-card: 1.5rem;
+  --radius-button: 1rem;
 }
 
-/* 3. Global Base Styling (Mengatur tampilan standar tag HTML asli) */
+/* =========================================================
+   BASE LAYER
+========================================================= */
+
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-slate-50 text-slate-800 font-sans antialiased;
+    @apply antialiased font-sans;
+
+    background:
+      radial-gradient(
+        circle at top left,
+        rgba(79, 70, 229, 0.15),
+        transparent 30%
+      ),
+      radial-gradient(
+        circle at bottom right,
+        rgba(6, 182, 212, 0.1),
+        transparent 30%
+      ),
+      #0f172a;
+
+    color: #f8fafc;
+
+    min-height: 100vh;
   }
 
   h1,
@@ -49,6 +104,80 @@
   h4,
   h5,
   h6 {
-    @apply font-semibold tracking-tight text-slate-900;
+    @apply font-bold tracking-tight;
+
+    color: #f8fafc;
+  }
+
+  p {
+    color: #cbd5e1;
+  }
+
+  button {
+    @apply transition-all duration-200;
+  }
+
+  ::selection {
+    background: rgba(79, 70, 229, 0.4);
+    color: white;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0f172a;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+  }
+}
+
+/* =========================================================
+   CUSTOM COMPONENT UTILITIES
+========================================================= */
+
+@layer components {
+  .glass-card {
+    background: rgba(30, 41, 59, 0.72);
+
+    backdrop-filter: blur(14px);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+
+    border-radius: 1.5rem;
+  }
+
+  .premium-card {
+    @apply bg-slate-800/80 border border-slate-700 rounded-3xl;
+    @apply backdrop-blur-md shadow-2xl;
+  }
+
+  .premium-button {
+    @apply px-4 py-2 rounded-2xl;
+    @apply bg-indigo-600 hover:bg-indigo-500;
+    @apply text-white font-medium;
+    @apply transition-all duration-200;
+    @apply hover:scale-[1.02];
+  }
+
+  .gradient-text {
+    background: linear-gradient(to right, #818cf8, #22d3ee);
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .dashboard-container {
+    @apply max-w-7xl mx-auto p-6;
   }
 }

@@ -56,3 +56,9 @@ export default function SleepMetric() {
     </Card>
   );
 }
+
+// import MetricCardType from ".";
+
+// export default function StepsMetric() {
+//   return <MetricCardType type={"Sleep"} current={7.5} target={8} />;
+// }
