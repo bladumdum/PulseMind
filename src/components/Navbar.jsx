@@ -37,7 +37,7 @@ export default function Navbar({ pageTitle = "Dashboard" }) {
         </button>
 
         {/* Garis Pembatas Vertikal */}
-        <div className="h-6 w-[1px] bg-slate-200 hidden sm:block"></div>
+        <div className="h-6 bg-slate-200 hidden sm:block"></div>
 
         {/* Profil Pengguna Pintas */}
         <div className="flex items-center gap-3 cursor-pointer group">
