@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  /* Background */
+  /* Background old theme */
   /* brand */
   --color-brand-primary: #10b981;
   --color-brand-secondary: #a1e3db;
@@ -22,4 +22,33 @@
   --color-neutral-inverse-primary: #121715;
   --color-neutral-inverse-secondary: #232d2a;
   --color-neutral-inverse-tertiary: #35443f;
+
+  /* new theme */
+  /* 1. Mengimport library utama Tailwind CSS v4 */
+
+  /* 2. Mengatur Konfigurasi Tema Global (CSS-First Configuration) */
+  /* Mendaftarkan warna identitas Brand PulseMind */
+  --color-brand-navy: #0b1468;
+  --color-brand-dark: #070d4a;
+
+  /* Warna pendukung bertema Health & Wellness */
+  --color-health-emerald: #059669;
+  --color-wellness-blue: #3b82f6;
+  --color-bg-light: #f8fafc;
+}
+
+/* 3. Global Base Styling (Mengatur tampilan standar tag HTML asli) */
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-800 font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-semibold tracking-tight text-slate-900;
+  }
 }
