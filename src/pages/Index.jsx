@@ -17,6 +17,18 @@ function DashboardPage() {
       {/* 2. SECTION UTAMA: GRID METRIK KESEHATAN */}
       <MetricCard />
 
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        {/* 3. TrackerForm mengambil 2 dari 3 kolom grid laptop (Lebih Luas) */}
+        <div className="md:col-span-2">
+          <TrackerForm />
+        </div>
+
+        {/* MoodTracker mengambil 1 kolom sisa di sisi kanan */}
+        <div className="md:col-span-1">
+          <MoodTracker />
+        </div>
+      </section>
+
       {/* 4. SECTION BAWAH: BANNER PROMOSI CHATBOT GEMINI */}
       <section>
         <Card className=" from-[#0B1468] to-[#1e2993] text-white border-none shadow-lg shadow-blue-900/10">
