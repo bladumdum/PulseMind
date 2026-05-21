@@ -4,17 +4,13 @@ import SleepMetric from "./metrics/SleepMetric";
 
 function MetricCard() {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div className="">
-        <WaterMetric />
-      </div>
-      <div className="">
-        <StepsMetric />
-      </div>
-      <div className="">
-        <SleepMetric />
-      </div>
-    </div>
+    <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <WaterMetric />
+
+      <StepsMetric />
+
+      <SleepMetric />
+    </section>
   );
 }
 
