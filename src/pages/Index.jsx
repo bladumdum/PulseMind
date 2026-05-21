@@ -1,9 +1,10 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import Hero from "../features/dashboard/Hero";
 import MetricCard from "../features/dashboard/MetricCard";
 import TrackerForm from "../features/dashboard/TrackerForm";
 import Button from "../components/Button";
 import Card from "../components/Card";
+import MoodTracker from "../features/mental-health/MoodTracker";
 
 function DashboardPage() {
   // State simulasi untuk interaktivitas data (Opsional, untuk pengembangan awal)
